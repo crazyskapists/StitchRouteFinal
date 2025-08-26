@@ -1,0 +1,3086 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="imagenes/logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Ruta Escape Europa</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-messaging-compat.js"></script>
+  <script defer src="notificaciones.js"></script>
+  <style>
+    :root {
+      --color-primario: #2E294E;
+      --color-secundario: #1B998B;
+      --color-texto: #FFFFFF;
+      --color-acento: #6EC2E8;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--color-primario);
+      color: var(--color-texto);
+      padding: 1.5rem;
+    }
+
+    h1 {
+      color: var(--color-acento);
+      text-align: center;
+    }
+
+    .dia {
+      margin: 2rem 0;
+      padding: 1rem;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 1rem;
+      box-shadow: 0 0 10px rgba(110, 194, 232, 0.3);
+    }
+
+    .juego h3 {
+      color: var(--color-secundario);
+    }
+
+    img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    button {
+      margin-top: 1rem;
+      display: block;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      background-color: var(--color-acento);
+      color: var(--color-primario);
+      border: none;
+      border-radius: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #94d6f5;
+    }
+
+    .info-extra {
+      display: none;
+      margin-top: 1rem;
+      background-color: rgba(255, 255, 255, 0.08);
+      padding: 1rem;
+      border-radius: 0.5rem;
+    }
+    .info-extra2 {
+      display: none;
+      margin-top: 1rem;
+      background-color: #ffffff00;
+      padding: 1rem;
+      border-radius: 0.5rem;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: #222;
+      padding: 2rem;
+      border-radius: 13px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      text-align: left;
+    }
+
+    .close-btn {
+      background-color: rgba(110, 194, 232, 0.3);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      margin-top: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background-color: rgba(110, 194, 232, 0.3);
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>⭐​ Ruta Europea 2025 ⭐​</h1>
+
+    <!-- Planing de Portugal -->
+
+    <button onclick="mostrarInfo2(this)"><strong>Portugal</strong></button>
+      <div class="info-extra2">
+          
+          <section class="dia">
+            <h2>📌 Jueves 28 de agosto – Dream ​😴​</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 11:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Lisboa, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 75€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Viniste a alojarte en el Escape Hotel y te encontraste dentro de un sueño. 
+                    ¿Podrás escapar de ello?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/wmTwk9gzA8XrwBgXA" style="color: inherit; text-decoration: none;">R. Ernesto da Silva n54 loja a, 1495-055 Algés, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservada por Joel.
+                    </li>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                    <li>
+                      Se han pagado ya 20€ 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Jueves 28 de agosto – Haunted Dinner 🕯️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 12:15h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Lisboa, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 75€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Las cenas de Madame Butterfly se han convertido en un imprescindible del Hotel Escape. 
+                    No porque la comida lo merezca — los huéspedes dicen que no —, sino porque todos pueden jurar que no estaban solos.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/wmTwk9gzA8XrwBgXA" style="color: inherit; text-decoration: none;">R. Ernesto da Silva n54 loja a, 1495-055 Algés, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel. 
+                    </li>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                    <li>
+                      Se han pagado ya 20€ 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Jueves 28 de agosto – Mad Tea Party 🫖</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 13:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Lisboa, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>Tester ➜</strong> 0€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>Tester ➜</strong> 0€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    ¿?, historia desconocida, sala en montaje. 
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/wmTwk9gzA8XrwBgXA" style="color: inherit; text-decoration: none;">R. Ernesto da Silva n54 loja a, 1495-055 Algés, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel. 
+                    </li>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                    <li>
+                      Tester.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+          <section class="dia">
+            <h2>📌 Jueves 28 de agosto – Cyber Cube ⬜</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 22:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 68€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 17€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Tú y tu equipo técnico estaréis dentro del cibercubo donde reside una de las inteligencias artificiales más avanzadas del mundo.
+                    Tendrán que demostrar que son capaces de superar sus retos y, si sobreviven, podrían ser contratados como nuevos entrenadores del club.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/M9bZ388c69x6KCoL8" style="color: inherit; text-decoration: none;">Al. das Antas 14, 4350-415 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                    <li>
+                      Reservado por Joel. 
+                    </li>
+                  </ul>
+              </div>
+              </article>
+            </section>
+
+        <section class="dia">
+            <h2>📌 Viernes 29 de agosto – Alice ♣️♦️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 10:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 72€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    La pequeña Alicia ha entrado en el País de las Maravillas y ahora no puede encontrar el camino de regreso.
+                    Tú y tus amigos tenéis una fecha fijada para entrar al País de las Maravillas y sólo 60 minutos para ayudar a Alicia.
+                    ¿Serás capaz de avanzar a través de estas maravillosas tierras y encontrar el camino de regreso?
+                    ¿Te atreves?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/AG4C8FUY9A8pRcsX7" style="color: inherit; text-decoration: none;">Rua do Almada 522, 4050-034 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                    <li>
+                      Reservado por Joel. 
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+      
+
+        <section class="dia">
+            <h2>📌 Viernes 29 de agosto – Guilty 💎</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 11:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 72€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    La policía ha confiscado un diamante valioso que se encuentra en la comisaría de policía de WR. 
+                    Tú y tus compañeros permitirán que los demás sean capturados para quedar atrapados en el mismo escuadrón 
+                    y tendrán que poner en marcha un plan para capturar el diamante. Solo tiene 60 minutos antes de que el inspector Caroço y la inspectora Rita regresen a la comisaría. 
+                    ¿Pueden recuperar el botín y escapar sin que los atrapen? 
+                    Sea rápido e inteligente, pero tenga cuidado con la ronda de la policía ...
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/hAJgJGoq8g2TFnRj6" style="color: inherit; text-decoration: none;">Praça da República 34 Loja R/C, 4050-495 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Llegar 15 minutos antes.
+                    </li>
+                    <li>
+                      Reservado por Joel. 
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Viernes 29 de agosto – Stranger Room 💡</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 13:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 72€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Usted y su grupo han descubierto que el Laboratorio WR viaja a través del tiempo y ha llegado a formar el grupo más famoso de viajeros en el tiempo. 
+                    Embárcate en una gran aventura en los 80's esperando muchos descubrimientos, sin embargo, pronto se encuentran en una casa muy "EXTRAÑA" ... 
+                    Parece que algunos niños han desaparecido y nadie sabe qué les pasó ni dónde podrían estar. 
+                    Luego, tú y tu grupo deben volver al presente lo más rápido posible ... 
+                    ¡Solo tienen 60 minutos para hacerlo, de lo contrario, quedarán atrapados en la oscuridad y desaparecerán para siempre como los niños!
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/hAJgJGoq8g2TFnRj6" style="color: inherit; text-decoration: none;">Praça da República 34 Loja R/C, 4050-495 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Llegar 15 minutos antes.
+                    </li>
+                    <li>
+                      Reservado por Joel. 
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+       
+
+        <section class="dia">
+            <h2>📌 Viernes 29 de agosto – Cativeiro 🥷</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 15:15h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 72€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Tú y tu grupo decidís reservar un juego de escape y de repente os encontráis con Cativeiro - el "Juego". 
+                    Una vez que llegáis al lugar está todo aparentemente bien pero es un poco diferente de lo que esperaban de un Escape Room. 
+                    De cualquier manera, aceptais el desafío de este "juego" y os dejáis llevar adentro.
+                    Esperad un momento... ¿Esto no es muy raro? ¿¡Por qué esas comillas en el nombre!? Esto es realmente un juego, ¿¡verdad!?
+                    Ahora no hay vuelta atrás, ¡ya están atrapados! Seréis capaces de escapar en 60 minutos o entraréis en la lista de personas desaparecidas!?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/3UN6uzPAfLFp7ixA9" style="color: inherit; text-decoration: none;">R. de Latino Coelho 322, 4000-225 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Llegar 15 minutos antes.
+                    </li>
+                    <li>
+                      Reservado por Joel. 
+                    </li>
+                    <li>
+                      <strong>Este juego está en una ubicación diferente.</strong>
+                    </li>
+                    <li>
+                      Aviso del correo: Si es posible, ir meados y cagados, es un juego inmersivo desde el segundo 1 que abrimos la puerta. Ropa MUY cómoda.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+       
+
+        <section class="dia">
+            <h2>📌 Viernes 29 de agosto – Invictus 💰</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 19:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 60€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 15€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Misteriosamente la memoria de la ciudad de Oporto se borró.
+                    Se eligieron historiadores de renombre para retroceder en el tiempo y traer la Historia de la ciudad Invicta. 
+                    Vuelven al siglo XIX, atrapados en una habitación de un palacio en el corazón de la ciudad.
+                    Tienen 60 minutos para volver al pasado y rescatar lo que se ha perdido para hoy.
+                    ¿Podrán regresar sin quedar atrapados en el tiempo?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/9kEU6Aj2nRdJoJVX7" style="color: inherit; text-decoration: none;">R. de Alexandre Braga 40 2ºFrente, 4000-049 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar entre 10 y 15 minutos antes. 
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Viernes 29 de agosto – Apocalypse 🧟</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 20:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 68€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 17€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    En un mundo apocalíptico, la población lucha por sobrevivir. 
+                    El mundo está dividido, la mayoría de la población vive en una realidad peligrosa donde todos los recursos escasean, 
+                    cometer un crimen ya no está mal, es pura supervivencia. 
+                    Una pequeña parte de la población ha conseguido escapar a un Nuevo Mundo, una realidad desconocida donde imperan la justicia y la igualdad, 
+                    un mundo mejor que para muchos parece un mito, pero del que sólo unos pocos pueden formar parte.
+                    En un lugar secreto, los que se arriesgan tienen la oportunidad de escapar, 
+                    pero por el camino se encuentran con retos y obstáculos que los ponen a prueba, pero sólo los mejores lo consiguen, y tú tendrás esa oportunidad. 
+                    Tendrás 60 minutos para demostrar que mereces sobrevivir y conseguir tu libertad. Tus sentidos y habilidades serán puestos a prueba.
+                    Sé valiente. ¿Hasta dónde llegarás por un mundo mejor?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/9kEU6Aj2nRdJoJVX7" style="color: inherit; text-decoration: none;">R. de Alexandre Braga 40 2ºFrente, 4000-049 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar entre 10 y 15 minutos antes.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+       
+
+        <section class="dia">
+            <h2>📌 Viernes 29 de agosto – Dark Cube ⬛</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 22:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 68€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 17€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Dark Cube es un centro de maximización sensorial en el que podrás poner a prueba tus habilidades sensoriales en un reto muy diferente al habitual… 
+                    ¿Podrán escapar sin poder ver nada en absoluto durante 60 minutos?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/M9bZ388c69x6KCoL8" style="color: inherit; text-decoration: none;">Al. das Antas 14, 4350-415 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar 10 o 15 minutos antes de la hora.
+                    </li>
+                  </ul>              
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Sábado 30 de agosto – Porto Wine Sabotage 🍷</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 10:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 60€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 15€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Una cuarta parte de los viñedos del Duero han sido misteriosamente destruidos por una plaga de insectos nunca antes vistos en la región y se 
+                    rumorea que toda la producción puede estar en riesgo.
+                    Un equipo de investigadores privados (ustedes) sospecha que el responsable es Jack Tick, un famoso inversor de vino que posee 
+                    una colección envidiable de vino de Oporto que ahora vale 100 veces más después del desastre.
+                    Jack estará presente en una cata de vinos y como tal tendrá 60 minutos para irrumpir en su oficina secreta 
+                    en las bodegas del puerto y encontrar pruebas para resolver este misterio.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/1zumHCxup96zdAtL7" style="color: inherit; text-decoration: none;">Praça Guilherme Gomes Fernandes 53, 1º Fr, 4050-293 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Sábado 30 de agosto – Porto Lost Memories 📖</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 12:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 60€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 15€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Año 2147
+                    El contacto físico entre humanos está estrictamente prohibido y la vida es más virtual que real.
+                    También están prohibidas las actividades recreativas, turísticas y culturales. 
+                    Internet está controlada por los gobiernos y toda la información sobre la vida antes de 2029 es desconocida para las nuevas generaciones.
+                    Una organización secreta (Resistance X) lucha contra el Sistema y usted cree que ha encontrado uno de sus centros de pruebas y reclutamiento en Oporto. 
+                    Para unirse a Resistance X deben pasar con éxito una serie de pruebas sensoriales, 
+                    pero también demostrar que saben lo suficiente sobre la vida antes del colapso para reconstruir una nueva sociedad.
+                    ¿Podrán pasar las pruebas y luchar por un mundo mejor?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/1zumHCxup96zdAtL7" style="color: inherit; text-decoration: none;">Praça Guilherme Gomes Fernandes 53, 1º Fr, 4050-293 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                    <li>
+                      Hay pagados 10€ 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Sábado 30 de agosto – The Sacrifice 🩸🔪</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 14:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 64€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 16€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Tú y tus amigos están caminando en Guilherme Gomes Fernandes Square y escuchan a una chica llorando desesperadamente en la construcción nr 53.
+                    Cuando oyen gritos, deciden venir a ayudarla. 
+                    La casa está embrujada por el espíritu de la pequeña Emily von Verder. Erica von Verder, su madre, 
+                    estableció una serie de trampas y magia negra para reencarnar el espíritu de Emily en un nuevo cuerpo. 
+                    La única manera de escapar con vida es sacrificar a uno de tus amigos para dar vida a la pequeña Emily.
+                    ¿Podrás decidir a quién sacrificarte o morirás cuando Erica deje toda su furia sobre ti?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/1zumHCxup96zdAtL7" style="color: inherit; text-decoration: none;">Praça Guilherme Gomes Fernandes 53, 1º Fr, 4050-293 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                    <li>
+                      Este juego es para mínimo 4 jugadores.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Sábado 30 de agosto – Prisao da PIDE 👮‍♂️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 18:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 72€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Corre el año 1974, una época marcada por la opresión y la censura. 
+                    Portugal era, hasta entonces, un país gobernado por una férrea dictadura, en la que prevalecía una férrea fuerza policial política, 
+                    la PIDE (Policía Internacional de Defensa del Estado), que operaba clandestinamente bajo las órdenes del gobierno, cuando todos creían que ya estaba extinguida.
+                    Usted y su grupo fueron capturados porque eran sospechosos de estar involucrados en prácticas comunistas contra el gobierno, 
+                    mientras que al mismo tiempo se producía un atentado contra los principales líderes de la PIDE y ustedes son sospechosos de estar involucrados en este hecho.
+                    En 60 minutos serás interrogado para descubrir quién ordenó este ataque. ¿Podrás escapar de la prisión antes del despiadado interrogatorio que te espera?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/M2T1viaiFBEwkwhF9" style="color: inherit; text-decoration: none;">R. da Boavista 110, 4050-354 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar entre 10 y 15 minutos antes.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Sábado 30 de agosto – Terras de Vera Cruz 🏔️l</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 19:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 72€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Estamos en el año 1500, en la época de los Descubrimientos y Pedro Álvares Cabral, en un hito histórico para Portugal, 
+                    descubre las Tierras de Vera Cruz, más tarde llamada Brasil.
+                    De regreso a Portugal, a bordo de su carabela, 
+                    él y su tripulación hicieron escala en la isla de Madeira para celebrar este importante descubrimiento, 
+                    en la que sería su última escala antes de llegar a Lisboa. Sin embargo, fueron sorprendidos por navegantes españoles, liderados por Cristóbal Colón, quienes, 
+                    de regreso de Centroamérica, pusieron en peligro su misión secuestrando a toda la tripulación portuguesa para apoderarse de la gran conquista portuguesa.
+                    El futuro de una de las colonias más importantes de Portugal está ahora en tus manos... 
+                    Tienes 60 minutos antes de que la Carabela Española llegue a España y serás tú quien detenga este curso de la historia.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/M2T1viaiFBEwkwhF9" style="color: inherit; text-decoration: none;">R. da Boavista 110, 4050-354 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar entre 10 y 15 minutos antes.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Sábado 30 de agosto – Ressaca 🍻🍹</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 20:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 72€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Tú y tus amigos tuvieron la despedida de soltero más loca e inolvidable de sus vidas. 
+                    Te despiertas a la mañana siguiente, no recuerdas nada y no encuentras al novio.
+                    A 60 minutos de la boda y sin ninguna pista de lo que sucedió la noche anterior, usted y su grupo intentan reconstruir 
+                    los eventos de la noche anterior para encontrar al novio y regresar a tiempo para la boda.
+                    ¿Podrán encontrar al novio en 60 minutos antes de que este importante día se arruine?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/M2T1viaiFBEwkwhF9" style="color: inherit; text-decoration: none;">R. da Boavista 110, 4050-354 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar entre 10 y 15 minutos antes.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Sábado 30 de agosto – The Last Game Porto 🎮🕹️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 22:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 50€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 12,50€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Tras abrirse por fin la puerta del templo, Heva logró escapar de su prisión milenaria y desaparecer sin dejar rastro. 
+                    Años después, reapareció, esta vez con una nueva amenaza. Con el Puerto como telón de fondo, esparció varias bombas digitales por toda la ciudad, 
+                    poniendo en peligro a todos sus habitantes.
+                    ¡Tú y tus amigos tendrán que encontrar la manera de desactivarlos y salvar la ciudad! ¿Podrán escapar a tiempo?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/NEdUYNMwMqiHd9iR7" style="color: inherit; text-decoration: none;">Cave Centro Empresarial Capitólio, Av. da França 256 Loja 31, 4050-276 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Domingo 31 de agosto – Casa da Moeda 💵</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 10:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 72€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Tras el robo más exitoso que se recuerda en la Casa de la Moneda de Madrid, 
+                    ¡surge una emocionante oportunidad para reagrupar al equipo y volver a hacer historia! Esta vez, la ubicación es perfecta: 
+                    la ciudad de Oporto y su Casa de la Moneda serán los objetivos.
+                    La misión parece sencilla: atrincherarse mientras se consigue el dinero y poner en práctica el plan de escape más brillante de la historia, 
+                    pero esta vez la policía estará mejor preparada. ¿Serás capaz de conseguir el dinero necesario en 60 minutos y escapar sin que te atrapen?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/M2T1viaiFBEwkwhF9" style="color: inherit; text-decoration: none;">R. da Boavista 110, 4050-354 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Domingo 31 de agosto – Professor: Assalto Final 💣</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 11:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 72€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    El grupo de los mayores ladrones de la historia aprovecha el éxito del último gran atraco para tomarse unas merecidas vacaciones, pero ocurre algo inesperado. 
+                    Las reglas del Profesor son claras: si tocas a uno, los tocas a todos. Nadie puede quedarse atrás.
+                    El equipo disperso por todo el mundo deberá unirse para cumplir la promesa que hizo tras el éxito del último atraco.
+                    El Profesor pone en práctica su obra maestra: el Plan “Río”.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/M2T1viaiFBEwkwhF9" style="color: inherit; text-decoration: none;">R. da Boavista 110, 4050-354 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Domingo 31 de agosto – The Game 🎲</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 13:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 72€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Tú y tu grupo se enfrentan a una prueba en un juego peligroso. Tras ser elegidos por estar dispuestos a hacer lo que sea para cambiar su mediocre vida,
+                    Tienes 60 minutos para demostrar lo que vales o dejar que el juego acabe contigo.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/M2T1viaiFBEwkwhF9" style="color: inherit; text-decoration: none;">R. da Boavista 110, 4050-354 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+        
+
+        <section class="dia">
+            <h2>📌 Domingo 31 de agosto – Dead City ☠️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 14:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Porto, Portugal 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 72€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 18€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button> 
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    La vida tal como la conocíamos terminó cuando la humanidad sucumbió al virus.
+                    Nuestro equipo es la última esperanza.
+                    El objetivo es encontrar el antídoto escondido en Oporto y llevarlo a un lugar seguro, pero hemos perdido contacto con el laboratorio durante varios días. 
+                    ¿Será demasiado tarde?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/M2T1viaiFBEwkwhF9" style="color: inherit; text-decoration: none;">R. da Boavista 110, 4050-354 Porto, Portugal</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar 10 minutos antes.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+         </section>
+    </div>
+
+      <!-- Planing de Galicia -->
+
+      <button onclick="mostrarInfo2(this)"><strong>Galicia</strong></button>
+      <div class="info-extra2">
+
+          <section class="dia">
+            <h2>📌 Domingo 31 de agosto – La Cabaña de la Bruja 🧙​🛖</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 21:10h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Vigo, Galicia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>2 Personas ➜</strong> 75€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>2 Personas ➜</strong> 37,50€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    En el bosque vive una bruja, a la que no le gustan mucho las visitas, y uno de sus hechizos favoritos es el que convierte a la gente en ratas. 
+                    Tendréis que conseguir la poción para anular el hechizo y escapar de la cabaña de la bruja, antes de que su gato Azrael os atrape ¡y os muerda las orejas! 
+                    Pero no os preocupéis, no todo son dificultades, ya que los espíritus de otros grupos, que han caído presa de su hechizo, intentarán echaros una mano.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/7KGnS2KEAms5rtnBA" style="color: inherit; text-decoration: none;">Rúa Escultor Gregorio Fernández, 2, Santiago de Vigo, 36204 Vigo, Pontevedra</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Se han pagado 20€ 💸
+                    </li>
+                    <li>
+                      Estar a la hora exacta.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Lunes 1 de septiembre – ​Ladrones del Grimorio ✨</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 10:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Vigo, Galicia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>2 Personas ➜</strong> 85€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>2 Personas ➜</strong> 42,50€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Baba Yaga ha inaugurado una universidad de artes mágicas oscuras y allí tiene un temible conjuro que está planeando utilizar. 
+                    Nuestros más brillantes oráculos han predicho que su idea es convertir a todos en ratas y así dominar el mundo.
+                    Ante esta amenaza, la Congregación de Magia Blanca de Vigo ha decidido enviar a sus más destacados estudiantes para infiltrarse en la universidad de Baba Yaga, 
+                    y robarle el conjuro que guarda en su Grimorio.
+                    Por desgracia, parece que han perdido el contacto con estos fantásticos espías, los cuales tenían grandes habilidades, 
+                    y lo único que les queda ahora es enviaros a vosotros, que no sois ni destacados, ni brillantes, e incluso diría que de la media para abajo. 
+                    Pero como sois lo único que queda… ¡Necesitan vuestra ayuda!
+                    La persona que dirige esta operación no tiene mucha paciencia y os dará 100 minutos para que le recuperéis ese conjuro. 
+                    ¿Os veis con capacidades como para completar esta misión?. 
+                    No sé que dificultades os vais a encontrar y tampoco sé si habrá algún que otro inconveniente con el que no contábamos en un principio, 
+                    pero eso ya lo iréis descubriendo sobre la marcha.
+                    ¡Convertíos en los auténticos Ladrones del Grimorio!
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/7KGnS2KEAms5rtnBA" style="color: inherit; text-decoration: none;">Rúa Escultor Gregorio Fernández, 2, Santiago de Vigo, 36204 Vigo, Pontevedra</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por los propios chicos de The Wicca Games.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Lunes 1 de septiembre – Cueva del Conocimiento 🏞️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 11:45h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Vigo, Galicia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>2 Personas ➜</strong> 55€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>2 Personas ➜</strong> 27,50€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    En un rincón olvidado de la ciudad, oculta tras un laberinto de callejones y puertas antiguas, se encuentra la Cueva del Conocimiento. 
+                    Este lugar, envuelto en misterio, ha sido el guardián de saberes ancestrales durante siglos, transmitidos solo a aquellos considerados dignos. 
+                    Los rumores hablan de una organización que, lejos de los ojos curiosos, busca individuos con habilidades especiales y un deseo insaciable de aprender y de dominar el mundo.
+                    Después de muchos años, la Cueva del Conocimiento abre sus puertas a unos pocos seleccionados. 
+                    Estos aspirantes deben demostrar su valía a través de una serie de pruebas que desafían la mente y el espíritu. 
+                    Estas pruebas no son meros acertijos, sino desafíos diseñados para revelar el verdadero carácter y la inteligencia de cada candidato y su capacidad de dirigir 
+                    a políticos y banqueros desde las sombras.
+                    Aquellos que logran superar las pruebas iniciales son guiados a través de las profundidades de la Cueva, donde se les presentan textos antiguos y artefactos místicos. 
+                    Aquí, en la penumbra iluminada por velas, los aspirantes deben descifrar códigos, resolver enigmas y demostrar su comprensión de conocimientos ocultos durante siglos.
+                    La Cueva del Conocimiento busca más que simple inteligencia; valora la perseverancia, la creatividad y la capacidad de trabajar en equipo. 
+                    Los elegidos que logran completar todas las pruebas son acogidos en una comunidad dedicada a la preservación y expansión del saber y la acumulación 
+                    desproporcionada de dinero. Desde ese momento, estos nuevos miembros se convierten en guardianes de los secretos más profundos de la cueva, 
+                    comprometidos a continuar la búsqueda de la verdad y a proteger el legado del conocimiento y la entrada secreta a las reservas de oro.
+                    Así, la Cueva del Conocimiento sigue reclutando a aquellos con la pasión y la habilidad para desentrañar los misterios del mundo, 
+                    asegurando que los secretos más valiosos permanezcan en manos de los más dignos.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/7KGnS2KEAms5rtnBA" style="color: inherit; text-decoration: none;">Rúa Escultor Gregorio Fernández, 2, Santiago de Vigo, 36204 Vigo, Pontevedra</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por los propios chicos de The Wicca Games.
+                    </li>
+                  </ul>              
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Lunes 1 de septiembre – Tras el último Dragón 🐉</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 16:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Santiago de Compostela, Galicia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>2 Personas ➜</strong> 56€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>2 Personas ➜</strong> 28€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/Baf5EaSkaeEkuH8C8" style="color: inherit; text-decoration: none;">Galerías Zafiro, R. de Frei Rosendo Salvado, 13, 15701 Santiago de Compostela, A Coruña</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Se han pagado ya 15€ 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Lunes 1 de septiembre – Corporación Pineapple 🍍</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 19:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Santiago de Compostela, Galicia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>2 Personas ➜</strong> 65€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>2 Personas ➜</strong> 32,50€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜​</strong>​</p>
+                  <ul>
+                    <li>
+                    Todo el mundo lleva implantado en su cerebro el ultimo invento de Pineapple Corporation, el asistente virtual SYS
+                    A través de un fallo en el sistema, un grupo de hackers pertenecientes a la estación Gato Negro han logrado infiltrarse en él. 
+                    Activando así su protocolo de autodestrucción.
+                    Tu equipo y tu dispondréis de 60 minutos para detener la actualización y sobrevivir para contarlo.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/apyN1FEMcpwneH817" style="color: inherit; text-decoration: none;">CC Area Central, 1ª Planta Local 28NO, 15707 Santiago de Compostela, A Coruña</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    </li>
+                    <li>
+                      Necesitamos acceder con el siguiente código: 3574 💸
+                    </li>
+                    <li>
+                      Está todo pagado 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+      </div> 
+      
+      <!-- Planing de Fracia -->
+
+      <button onclick="mostrarInfo2(this)"><strong>Francia</strong></button>
+      <div class="info-extra2">
+
+          <section class="dia">
+            <h2>📌 Jueves 4 de septiembre – Le Grand Hotel de Paris 🏨</h2>
+            <article class="juego">
+              <p><strong>Hora</strong> 11:45h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Francia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 216€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 54€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Estás a punto de reservar una noche en el suntuoso Grand Hôtel De Paris, un lugar histórico e icónico de la capital que te abre sus puertas para una noche inolvidable.
+                    Todo nuestro personal se siente honrado de darle la bienvenida y estará feliz de hacer que su estancia sea única, 
+                    porque este siempre ha sido el único objetivo de nuestros padres fundadores.
+                    Apenas unos años después de su apertura, el Grand Hôtel de Paris se ha convertido en una auténtica referencia, 
+                    una institución que ha visto pasar a numerosas almas. Estrellas de cine, políticos y otras celebridades se dieron cita aquí 
+                    durante la época dorada de nuestro establecimiento.
+                    Este establecimiento tan especial debe su fama a un objeto histórico que alberga: uno de los primeros ascensores hidráulicos jamás diseñados. 
+                    Una auténtica innovación tecnológica infalible en su época, que sigue funcionando hoy y le espera.
+                    Han pasado varias décadas, pero el Grand Hôtel de París sigue ahí y hoy os abre sus puertas.
+                    ¿Estas listo para pasar la noche allí?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/eTwaW5vxQK3m4mkr6" style="color: inherit; text-decoration: none;"> 39 Rue de Palestro, 75002 Paris, Francia</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Está todavía por reservar, se pagarán los 216€ de golpe 💸
+                    </li>
+                  </ul> 
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Jueves 4 de septiembre – ​Nautilus ​🛞</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 14:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Francia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 160€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 40€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    A la muerte de su padre, profesor del Museo de Historia Natural de París y supuesto biógrafo de un cierto capitán Nemo, Louis Aronnax hizo un precioso legado. 
+                    Se le entrega el manuscrito original de la famosa relación de viaje “Veinte mil leguas bajo el mar”, anotado y tachado.
+                    Gran escéptico de la historia contada por su padre, descubre por casualidad, oculto en el interior, el plano de una increíble nave submarina. 
+                    En la parte posterior, misteriosas coordenadas parecen conducir a una isla que no aparece en ningún mapa y se pierde en medio del Atlántico Sur.
+                    Convencido de poder encontrar al legendario Nautilus y decidido a confrontar el mito con la realidad, se apresura a montar una expedición. 
+                    Un armador responde a su anuncio ofreciéndole un barco y una tripulación. 
+                    Su asombroso conocimiento del fondo marino acaba convenciendo a Louis, que acepta, y luego completa la expedición con un equipo de exploradores experimentados, el suyo.
+                    Después de interminables días en el mar, una isla misteriosa aparece en el horizonte...
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/ngmPUXb8nHk692GL7" style="color: inherit; text-decoration: none;"> 5 Rue Henri Desgrange, 75012 Paris, Francia</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar a la hora exacta, ni antes ni después.
+                    </li>
+                    <li>
+                      Está todo el juego pagado, 160€ 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Jueves 4 de septiembre – Secret Mission ​⁉️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 16:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Francia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 140€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 35€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    No sabemos nada de la historia, sabremos de lo que va una vez crucemos la puerta del juego. 
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/3bHJbE6ikzYK2VBVA" style="color: inherit; text-decoration: none;"> 10 Rue de la Harpe, 75005 Paris, Francia</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar 5 minutos antes.
+                    </li>
+                    <li>
+                      Está todo el juego pagado, 140€ 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Jueves 4 de septiembre – Galactic Mission 🚀​🛸</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 20:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Francia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 160€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 40€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    ¿Listos para la aventura más emocionante de toda la galaxia?
+                    Durante siglos, el sistema estelar Alfa Centauri ha estado gobernado por el Consorcio. 
+                    Esta organización mercantil ha esclavizado a todos los planetas de la galaxia y explota sus recursos.
+                    Tu equipo se une a un grupo de luchadores: Los Libertos. ¡Hoy tienes una oportunidad histórica de reducir a la nada a este gremio mercantil! 
+                    Una nave está estacionada sobre el planeta Arkonis. A bordo están todos los líderes del Consorcio. ¡Debe ser destruida a toda costa!
+                    Tienes 75 minutos para encontrar una antigua base militar y usar su cañón de iones para destruir la nave del Consorcio. 
+                    ¡Date prisa, el tiempo se acaba! La galaxia cuenta contigo.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/1MeDT8cebfGhfJMfA" style="color: inherit; text-decoration: none;"> 2 Rue Française, 75001 Paris, Francia</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Hay que estar a la hora exacta.
+                    </li>
+                    <li>
+                      Está todo el juego pagado, 160€ 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+          <section class="dia">
+            <h2>📌 Viernes 5 de septiembre – Doomed Expedition 👷🏻‍♂️</h2>
+            <article class="juego">
+              <p><strong>Hora</strong> 10:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Fracia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 144€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 36€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Sois un grupo de aventureros que os propusisteis encontrar a unos exploradores perdidos en una antigua mina.
+                    Esta aventura te llevará por caminos sinuosos hacia lugares fantásticos donde nadie ha puesto un pie durante miles de años.
+                    Pero cuidado... algunos rumores dicen que el camino para llegar allí puede ser más complicado de lo esperado.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/rRW2JQVwkLjwQJ9HA" style="color: inherit; text-decoration: none;"> 23 Rue Servan, 75011 Paris, Francia</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Hay que estar a la hora exacta.
+                    </li>
+                    <li>
+                      Está todo el juego pagado, 144€ 💸
+                    </li>
+                  </ul> 
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Viernes 5 de septiembre – ​The Crypt 🪦</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 12:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Francia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 140€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 35€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Estás invitado a participar en una de las sesiones de espiritismo del Conde de Molay, figura muy popular en París. 
+                    De hecho, desde la muerte de su amada Lea, Monsieur le Comte ha sido un apasionado de este arte oculto. 
+                    Se deleita invocando espíritus en su mansión construida sobre la cripta de sus antepasados, rodeado de su colección de artefactos macabros. 
+                    Pero cuidado, es peligroso comunicarse con los muertos porque nadie sabe quién o qué podría manifestarse...
+                    Prepárate para una experiencia aterradora al entrar en la mansión del Conde. 
+                    Descubrirás su pasión por los ritos funerarios de todo el mundo y los numerosos objetos que ha traído para satisfacer su obsesión con la muerte y el más allá. 
+                    Consumido por el dolor tras la trágica muerte de su amada, busca por todos los medios comunicarse con ella. Y está dispuesto a todo para lograrlo... 
+                    ¿Serás capaz de enfrentar tus miedos más profundos y salir ileso de la cripta?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/hycmhyP7Fs2XJxaa8" style="color: inherit; text-decoration: none;"> 36 Rue Albert Thomas, 75010 Paris, Francia. Frente a la plaza de la Iglesia.</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Hay que estar a la hora exacta. 
+                    </li>
+                    <li>
+                      Ubicación especial: en frente de la plaza de la iglesia nos estarán esperando a la hora en punto. 
+                    </li>
+                    <li>
+                      Está todo el juego pagado, 140€ 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Viernes 5 de septiembre – Full Experience ⭐​</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 16:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Francia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 222€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 55,50€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    La Experiencia Completa ofrece una combinación de nuestras dos salas de Escape Game: comienzas con "El Mago de París" y luego pasas directamente a "El Palacio del Horror". 
+                    Una historia exclusiva y única conecta nuestras dos aventuras para mantener la inmersión y la acción. 
+                    Las dos salas se suceden como una sola aventura, intensificándose cada vez más antes de regresar a la superficie de París.
+                    Tu misión te llevará 30 metros bajo tierra en París, a la Ciudad de los Mártires. 
+                    Infíltrate en el apartamento del Mago de París para robar el polvo evanescente. 
+                    Ten cuidado: el Palacio de la Risa está cerca. Si te aventuras allí por error, estate alerta. Monsieur Lune, un payaso ciego, acecha allí. 
+                    Mantente concentrado, pues la magia y el peligro te acechan a cada paso.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/aHsdgz3bQzN4SmDS7" style="color: inherit; text-decoration: none;"> 7 Quai de la Seine, 75019 Paris, Francia</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Hay que estar 15 minutos antes.
+                    </li>
+                    <li>
+                      Cuando lleguemos tenemos que decir que estamos buscando el siguiente libro: <strong>"120 Minutes sous les pavés" escrito por Waki Behriel</strong>
+                    </li>
+                    <li>
+                      Se pagaron 270€ por Full Experience y Taxidermist, quedan por pagar allí 174€ por los 2 juegos 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Viernes 5 de septiembre – Taxidermist 💀​🫀</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 20:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Francia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 222€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 55,50€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Bajo los adoquines de París se encuentra la Ciudad de los Mártires, una ciudad subterránea llena de oscuros secretos. 
+                    Es en el corazón de esta ciudad enterrada donde Adèle, la hija del gobernador, desapareció misteriosamente.
+                    Vista hace unos días en compañía de Martin Joly, más conocido como el taxidermista, nadie ha sabido nada de ella desde entonces; ha desaparecido. 
+                    El gobernador ha prometido una recompensa a quienes encuentren a su hija.
+                    Tu misión será descender 30 metros bajo París, en la Ciudad de los Mártires, para ir a la tienda de Taxidermia y fingir ser compradores.
+                    Tendrás que encontrar la manera de encontrarte solo en la tienda para explorarla a fondo con la esperanza de resolver 
+                    los misterios de esta desaparición y encontrar a Adèle.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/aHsdgz3bQzN4SmDS7" style="color: inherit; text-decoration: none;"> 7 Quai de la Seine, 75019 Paris, Francia</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Hay que estar a la hora exacta, ni antes ni después.
+                    </li>
+                    <li>
+                      Cuando lleguemos tenemos que decir que estamos buscando el siguiente libro: <strong>"Fourrures et griffes" escrito por Waki Behriel</strong>
+                    </li>
+                    <li>
+                      Se pagaron 270€ por Full Experience y Taxidermist, quedan por pagar allí 174€ por los 2 juegos 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+          <section class="dia">
+            <h2>📌 Sábado 6 de septiembre – Fairytale Regulations (Duo Mode) 🫵​⚔️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 10:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Francia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 168€ 💰
+                  </li>
+                  <li>
+                    <strong>5 Personas ➜</strong> 185€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 42€ x persona 🪙
+                  </li>
+                  <li>
+                    <strong>5 Personas ➜</strong> 55,50€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Durante muchos años, Pandore & Associés ha sido el guardián del mundo de los cuentos de hadas. Pero este mundo es más frágil de lo que parece.
+                    Pandore busca nuevos agentes LXR para cuidar este universo encantado. Te reclutan para una simple operación de mantenimiento. 
+                    Pero ¿y si esta pequeña avería esconde una gran amenaza para el Mundo de los Cuentos de Hadas? 
+                    El tiempo se acaba... ⌛ ⌛
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/JtESooL9PABGJNd96" style="color: inherit; text-decoration: none;"> 102 Bd Voltaire, 75011 Paris, Francia</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Hay que estar a la hora exacta.
+                    </li>
+                    <li>
+                      Pagados 168€, partida para 4 personas. Pagar allí 34€ de diferencia por ser 5 en los 2 juegos modo dual💸
+                    </li>
+                  </ul> 
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Sábado 6 de septiembre – The Fantastic Warehouse 🤠​🔎</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 12:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Francia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 168€ 💰
+                  </li>
+                  <li>
+                    <strong>5 Personas ➜</strong> 185€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 42€ x persona 🪙
+                  </li>
+                  <li>
+                    <strong>5 Personas ➜</strong> 55,50€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Pandore & Associés le invita a una visita guiada exclusiva. 
+                    ¡Es la oportunidad perfecta para descubrir una selección de objetos y criaturas mágicas, desde los zapatos alados de Mercurio hasta los planos del Delorean!
+                    Mientras nuestro agente los guía a las profundidades del almacén, su equipo se enfrenta a una situación amenazante. 
+                    Necesitarán astucia, creatividad, lógica y espíritu de equipo para salir de este aprieto... y, de paso, salvar el almacén.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/JtESooL9PABGJNd96" style="color: inherit; text-decoration: none;"> 102 Bd Voltaire, 75011 Paris, Francia</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Hay que estar a la hora exacta.
+                    </li>
+                    <li>
+                      Pagados 168€, partida para 4 personas. Pagar allí 34€ de diferencia por ser 5 en los 2 juegos modo dual💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Sábado 6 de septiembre – Le Manoir Deveaux 😈​💩</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 16:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Francia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 172€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                  <li>
+                    <strong>4 Personas ➜</strong> 43€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+               <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    ¿Es este el caso de la familia Deveaux, un misterio de casi 80 años cuyo misterio nunca se ha resuelto? 
+                    Solo unos pocos años han bastado para alimentar los peores rumores en torno a esta familia, hasta el punto de apodarla "la familia maldita ".
+                    Realidad o ficción, las pocas personas que han entrado en la Mansión  comparten la misma historia: «Algo ronda el lugar y no somos bienvenidos».  
+                    ¿Qué es esta presencia? ¿Es real? Gracias a ti, el caso por fin ha sido desenterrado.
+                    Una vez que entres en la Mansión, tu equipo será tus ojos. Equipados con una cámara frontal, ¡sumérgete en la oscuridad de la Mansión y descubre lo que esconde! 
+                    No te preocupes, todos los cazadores explorarán, solos o en parejas para los menos aventureros. Pero pase lo que pase... ¡Aléjate de los espíritus malignos!
+                    ¡No esperes derrotar a un espíritu tú solo! El trabajo en equipo es clave para una cacería de fantasmas exitosa.   
+                    A salvo en la SALA DEL PÁNICO, solo tus compañeros podrán seguir tu camino y guiarte. 
+                    Desarrolla tu propia estrategia para comunicarte a distancia, superar tu miedo y evitar el peligro.
+                    Un destino trágico siempre acecha en un lugar embrujado. Viaja casi un siglo atrás y explora el pasado de una familia desaparecida. 
+                    Quizás puedas identificar la amenaza que acecha el lugar y exorcizarla. Puede que no lo sepas, pero un espíritu nunca queda atrapado entre los vivos por casualidad...  
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/Kc3aGSNgAazymBAn8" style="color: inherit; text-decoration: none;"> 38 Rue Croix des Petits Champs, 75001 Paris, Francia</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Hay que estar a la hora exacta.
+                    </li>
+                    <li>
+                      Está todo el juego pagado, 172€ 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Sábado 6 de septiembre – Druid's Bane 🏚️​🧁</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 18:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> París, Francia 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                <li>
+                    <strong>4 Personas ➜</strong> 156€ 💰
+                  </li>
+                  <li>
+                    <strong>5 Personas ➜</strong> 170€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                <li>
+                    <strong>4 Personas ➜</strong> 39€ x persona 💰
+                  </li>
+                  <li>
+                    <strong>5 Personas ➜</strong> 42,50€ x persona 🪙
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Mientras trabajábamos en nuestra bodega, descubrimos una pared con un texto galo grabado. 
+                    Desde entonces, rumores siniestros hielan la sangre de quienes se acercan. 
+                    El experto que la estudiaba, convencido de haber encontrado la entrada a la tumba de un aterrador druida, ha desaparecido.
+                    Ayúdanos a encontrarlo; ¡te espera una fantástica aventura en el inquietante mundo de una mitología olvidada!
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/9a3TryD9fCHntjDp9" style="color: inherit; text-decoration: none;"> 4 Rue des Petits Hôtels, 75010 Paris, Francia</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Hay que llegar 10 minutos antes.
+                    </li>
+                    <li>
+                      Está todo el juego pagado para 4 personas, 156€. Hay que pagar allí los 14€ de diferencia por ser 5 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+      </div> 
+
+      <!-- Planing de Bélgica -->
+
+      <button onclick="mostrarInfo2(this)"><strong>Bélgica</strong></button>
+      <div class="info-extra2">
+
+          <section class="dia">
+            <h2>📌 Domingo 7 de septiembre – Le Prince​ 👑​🤴🏻​</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 11:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Brujas, Kasteelstraat 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <ul>
+                <li>
+                    <strong>4 Personas ➜</strong> 150€ 💰
+                  </li>
+              </ul>
+              <p><strong>Precio por persona:</strong></p>
+              <ul>
+                <li>
+                    <strong>4 Personas ➜</strong> 37,50€ x persona 💰
+                  </li>
+              </ul>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Louis Le Prince fue un inventor francés, conocido como uno de los pioneros del cine. Muchos historiadores lo consideran el padre del cine.
+                    Le Prince pasó su juventud en el estudio de fotografía del amigo de su padre, Louis Daguerre, donde aprendió los procesos mecánicos y químicos de la fotografía.
+                    Sin embargo, Le Prince quería ir más allá de capturar una sola imagen en una foto; también quería encontrar la manera de capturar imágenes en movimiento. 
+                    Primero desarrolló una cámara con 16 lentes, cada una de las cuales tomaba una foto consecutivamente, lo que permitía crear una película de 16 imágenes. 
+                    Tras numerosas mejoras y desarrollos adicionales en este dispositivo, fue el primero en crear una cámara con una sola lente.
+                    Para este invento tan especial, tuvo que solicitar, y lo haría, una patente en Nueva York. 
+                    Tenía que darse prisa, porque durante unas semanas tuvo la sensación de que lo seguían, como si alguien lo vigilara constantemente...
+                    Le Prince decide darse prisa y llegar a la estación lo antes posible. Al llegar al andén, se da cuenta de que lleva consigo su prototipo, pero ha olvidado sus planos.
+                    Ya no se atreve a ir él mismo al estudio, por lo que contacta con los únicos que pueden ayudarlo: ¡tú!
+                    Él te pide que vayas a su estudio sin ser visto para encontrar sus planos y llevárselos antes de que salga el tren. 
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/xXoHFfYPKsAvx5i96" style="color: inherit; text-decoration: none;"> Kasteelstraat 67, 2470 Retie, Bélgica</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar 15 minutos antes. En el correo indica: Aparcar en el aparcamiennto 1 y seguir las indicaciones hacia el juego.
+                    </li>
+                    <li>
+                      Se paga allí todo el juego, los 150€ 💸
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Domingo 7 de septiembre – Demise of the Gricers 🚆​🛤️</h2>
+            <article class="juego"
+              <p><strong>Hora:</strong> 17:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> As, Bélgica 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    ¡una estación de maniobras ferroviaria clásica, deteriorada y abandonada! 
+                    No se trata de una historia íntima ni personal, sino de un vistazo a un mundo macabro por descubrir, imbuido de la temática ferroviaria.
+                    Te espera una aventura inolvidable como ninguna otra, múltiples actores, sistemas técnicos, una atmósfera audiovisual opresiva, 
+                    industrial pero hermosa que te hace brillar y un mundo ficticio en el que querrás sumergirte, todo en una ubicación fantástica.
+                    La versión extendida está diseñada para jugadores experimentados con experiencia en escape rooms, juegos inmersivos, videojuegos o teatro interactivo. 
+                    Contiene nuestras misiones más únicas, desafiantes e innovadoras, además de la historia completa. 
+                    Si vienes de lejos y solo tienes una oportunidad de vivir Demise of the Gricers, te recomendamos esta versión.
+                    ¡ADVERTENCIA! El juego es bastante físico. Asegúrate de estar bien descansado física y mentalmente. Vas a querer estar bien, por lo contrario...
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/W8goY73xVV4dwTGS6" style="color: inherit; text-decoration: none;"> Stationsstraat 126B, 3665 As, Bélgica</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Marc.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+          <section class="dia">
+            <h2>📌 Lunes 8 de septiembre – Saint Romualdus 💒</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 11:45h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Mechelen, Bélgica 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Según la leyenda, San Rumoldo, patrón de Malinas, fue asesinado alrededor del año 770. 
+                    En los bosques de Hombeek, cerca de Malinas, mandó construir una pequeña iglesia. Pagó a los trabajadores un salario justo, lo que desató rumores sobre su riqueza. 
+                    Durante un paseo nocturno, fue emboscado, asesinado y arrojado al río, llamado "Dijle". 
+                    Unos días después, una luz sobre el agua reveló su cuerpo, que fue expuesto solemnemente en la iglesia.
+                    Desde entonces, una devota orden sacerdotal vela por su tumba y su iglesia. 
+                    Ocasionalmente, ocurren "milagros" en la Iglesia de San Rumoldo: aparecen lágrimas en las estatuas de los santos y se encienden repentinamente velas cerca del santuario. 
+                    Los devotos viajan desde todas partes para honrar a San Rumoldo.
+                    Inesperadamente, el Padre Albay, actual guardián de la Iglesia de San Rumoldo, se pone en contacto contigo. 
+                    Tuvo que huir de la iglesia porque, según él, han sucedido cosas que "ya no son normales". 
+                    Te pide ayuda para aclarar este asunto y descubrir la causa de los milagros...
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/LKF45Tu98yc77U667" style="color: inherit; text-decoration: none;"> Let op: we hebben een 2de locatie in de Gerechtstraat !, Haverwerf 7, 2800 Mechelen, Bélgica</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Revisar correo.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+          <section class="dia">
+            <h2>📌 Lunes 8 de septiembre – Hans Revenge 💧​❄️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 13:45h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Mechelen, Bélgica 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Es un verano caluroso en Malinas. Las temperaturas llevan semanas subiendo. 
+                    La gente busca maneras de refrescarse, y la demanda de nuevas instalaciones de aire acondicionado está en auge.
+                    La exitosa empresa Aircotech, dirigida por Michel Aerts, busca con urgencia nuevos instaladores. 
+                    ¿Quizás seas el nuevo talento que busca? ¡Postúlate hoy mismo!
+                    Mientras tanto, las noticias han estado dominadas durante varios días por un sorprendente robo en el Centro de Investigación Inram. 
+                    Unos individuos sospechosos se llevaron un producto particularmente peligroso.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/LKF45Tu98yc77U667" style="color: inherit; text-decoration: none;"> Let op: we hebben een 2de locatie in de Gerechtstraat !, Haverwerf 7, 2800 Mechelen, Bélgica</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Joel.
+                    </li>
+                    <li>
+                      Llegar a la hora exacta.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+          <section class="dia">
+            <h2>📌 Lunes 8 de septiembre – Toy Factory ​🧸​🎀</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 18:45h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Zoersel, Bélgica 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    La antigua fábrica de juguetes de la familia Harsh fue líder en su sector durante cinco generaciones. 
+                    Era conocida por producir la mayor cantidad de juguetes. Desafortunadamente, actualmente se encuentra en mal estado y solo recibe pedidos pequeños de países muy lejanos. 
+                    Curiosamente, la fábrica siempre busca personal adicional. 
+                    ¿Por qué no te postulas para trabajar allí una hora? Al fin y al cabo, las probabilidades de ser rechazado son mínimas.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/z1t3L5JzgWetZ6wy8" style="color: inherit; text-decoration: none;"> Herentalsebaan 47, 2980 Zoersel, Bélgica</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Marc.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+          <section class="dia">
+            <h2>📌 Lunes 8 de septiembre – Monsters Mushers ​​🍕​👻​​</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 21:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Zoersel, Bélgica 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Un alboroto en la cocina te despierta. Bajas descalzo a escondidas, asomándote por las rejas de la escalera. 
+                    Parece que algo se está comiendo dentro del frigorífico, o al menos eso parece... 
+                    Revisas el frigorífico y descubres un monstruo robando un trozo de pizza de la noche anterior. 
+                    ¡Un momento! ¿Nunca has vivido algo así? ¡Es porque no eres un Monster Masher! 
+                    Se aseguran de que nunca tengas que preocuparte por los monstruos, aunque es muy probable que tu suegra lo sea. Así que no lo dudes y llama a los Monster Mashers.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li>
+                      <a href="https://maps.app.goo.gl/VcfYMfQYAxAEsc2s8" style="color: inherit; text-decoration: none;"> Parking Kapelstraat ,2980 Zoersel, Bélgica</a>
+                    </li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>
+                      Reservado por Marc.
+                    </li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+          <section class="dia">
+            <h2>📌 Jueves 11 de septiembre – Botanist Manor ​🏡​🌿</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 22:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Rush, Bélgica 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Sarah Fisher, periodista de investigación del Herald Scotland, desapareció sin dejar rastro hace una semana cerca de Blair Manor. 
+                    El sitio histórico se ha transformado en una sala de escape llamada "TimeGates".
+                    Tu misión, si decides aceptarla, es usar la máquina del tiempo para viajar una semana atrás, a la ciudad de Kirkwall. 
+                    Una vez allí, tendrás que infiltrarte en este juego de escape haciéndote pasar por clientes comunes e intentar salvar al periodista antes de que sea demasiado tarde.
+                    En los últimos cinco meses, la policía local de Kirkwall ha registrado una treintena de desapariciones sin resolver de turistas que viajaban en pequeños grupos. 
+                    Esta región, normalmente tranquila, se encuentra ahora sumida en la incertidumbre y el miedo, y los investigadores sospechan de un asesino en serie.
+                    Ewan McAllister, propietario de Blair Manor, es un reconocido botánico especializado en el estudio de plantas tropicales. 
+                    Tras una tragedia personal —la pérdida de su hijo—, Ewan McAllister reorientó su carrera y se distanció de la comunidad científica. 
+                    Desde entonces, ha creado una misteriosa sala de escape llamada "TimeGates" en la mansión de su familia, 
+                    de la que la policía local sospecha que es una tapadera para otras actividades.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/bMWegeghdaUksZS89" style="color: inherit; text-decoration: none;"> Rue de l'Automne 30, 1050 Ixelles, Bélgica</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Reservado por Marc.</li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+      </div> 
+
+      <!-- Planing de Países Bajos -->
+
+      <button onclick="mostrarInfo2(this)"><strong>Países Bajos</strong></button>
+      <div class="info-extra2">
+
+          <section class="dia">
+            <h2>📌 Martes 9 de septiembre – Lost and Found 💼​​👓</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 10:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Volkel, Países Bajos 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Nuestro hotel solía ser un imán para personas con talento, extravagantes y de alto vuelo, pero todo cambió aquella noche de otoño de 1982. 
+                    La noche en que el abuelo George llamó a la puerta. 
+                    Empezaron a ocurrir cosas cada vez más locas, incluso inexplicables. 
+                    Los huéspedes huyeron presas del pánico y dejaron sus pertenencias. 
+                    Las maletas se amontonaron y las habitaciones permanecieron vacías. 
+                    Dicen que los objetos conservan mejor los recuerdos. 
+                    ¿Conoces esa sensación de perder algo y, por lo tanto, el miedo a perder los recuerdos? Estás de suerte, porque hemos encontrado tu maleta. 
+                    Ven a buscarla rápidamente para que tus recuerdos no se desvanezcan.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/bee9HQYbpLjLGMTC6" style="color: inherit; text-decoration: none;"> Aert Willemsstraat 6, 5408 AL Volkel, Países Bajos</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Reservada por Joel.</li>
+                  </ul>
+                  <ul>
+                    <li>Llegar 15 minutos antes.</li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Martes 9 de septiembre – Illusion 🔮​🎱</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 14:45h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Waalwijk, Países Bajos 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    ¿Qué ocurrió en el oscuro taller del ilusionista Marcus Furore? 
+                    Hace más de cincuenta años, este misterioso mago fascinó a la población con sus gloriosos espectáculos. 
+                    Durante su última actuación, desapareció repentinamente del escenario tras un terrible accidente con un espectador. 
+                    Cuando un grupo de personas furiosas, lideradas por el pastor, intentó incendiar su escondite, el destino de Marcus Furore parecía estar sellado. 
+                    Pero un maestro de la manipulación siempre va un paso por delante del público...
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗a</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/9W3L8wffhj18wJfU8" style="color: inherit; text-decoration: none;"> Sluisweg 2J, 5145 PE, Waalwijk</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Revisar correo.</li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Martes 9 de septiembre – Jason's Legacy 🔪​💀</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 18:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Rijswijk, Países Bajos 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Tras el devastador incendio en la casa de los hermanos Blackwire, Jason desapareció en la oscuridad de la noche. 
+                    Cuando los bomberos y la policía investigaron al día siguiente, encontraron dos cadáveres. Pero no murieron en el incendio, sino que fueron enterrados en el jardín.
+                    Los servicios de emergencia desconocen por completo el delito ocurrido en la casa y desean hablar con Jason. 
+                    Jason está prófugo y se está llevando a cabo una verdadera búsqueda. La vigilancia vecinal solicita ayuda para la búsqueda en esta comunidad.
+                    Su equipo tiene la tarea de visitar la casa del padre Neville Morrisson y ver si pueden encontrar a Jason.
+                    Neville Morrisson es un hombre mayor pero dulce. Está casi ciego y por eso se les permite registrar su casa. Solo es cuestión de hacer algo por este dulce hombre...​
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/CYLiwiJ3UQm56bew7" style="color: inherit; text-decoration: none;"> Diepenhorstlaan 11c, 2288 EW Rijswijk, Países Bajos</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Revisar correo.</li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Martes 9 de septiembre – Midnite ​🌙​🎥</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 20:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Rijswijk, Países Bajos 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Tú y tus amigos compran entradas para ver un especial de medianoche en un cine aparentemente normal. 
+                    Sin embargo, presienten que algo no va bien. El anfitrión se comporta de forma extraña y parece ser el único empleado. 
+                    Las paredes llevan tiempo sin pintar y se oyen ruidos extraños. Son los únicos en el cine junto con el anfitrión, ¿verdad?
+                    Intentas dejarlo pasar y te dices a ti mismo que vas a disfrutar la película.
+                    Hasta...
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/CYLiwiJ3UQm56bew7" style="color: inherit; text-decoration: none;"> Diepenhorstlaan 11c, 2288 EW Rijswijk, Países Bajos</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Revisar correo.</li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Miércoles 10 de septiembre – Molly's Game 🏹​🔑</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 10:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Voorburg, Países Bajos 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Es el 19 de noviembre de 1971 cuando el Dr. Dan Kowalski abre la puerta de su oficina. 
+                    Reina un silencio sepulcral... sus pasos crujen en el suelo de madera mientras camina hacia su escritorio. Justo antes de sentarse, oye una voz...
+                    Sin saber qué le está pasando, Dan se involucra en un juego apasionante y apasionante que exige lo máximo de él.
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/zkE63oNy7uXFv7Tn6" style="color: inherit; text-decoration: none;"> Populierendreef 966, 2272 HW Voorburg, Países Bajos</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Revisar correo.</li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Miércoles 10 de septiembre – Pray 🙏🏻​🤲🏻​</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 14:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Katwijk, Países Bajos 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Para su horror, ¡un familiar fue brutalmente asesinado! Durante su fuga de la infame prisión "Cruz la Muerte", fue privada de su vida.
+                    Lamentablemente, aún se desconoce cómo se permitió que esto sucediera. 
+                    Desde su cautiverio, su contacto se ha diluido un tiempo, pero aun así ha sido invitada a la ceremonia privada de despedida. 
+                    Este se llevará a cabo en la funeraria adyacente “El Último Honor”.
+                    Estará acompañado durante el servicio por J. Green.
+                    J. Green tiene muchos años de experiencia como director de funeraria, desafortunadamente nadie ha podido confirmarlo.
+                    Le deseamos una despedida en paz. 
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/ynSPfAbHy3y7PXni7" style="color: inherit; text-decoration: none;"> Sandtlaan 52a, 2223 GG Katwijk aan Zee, Países Bajos</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Revisar correo.</li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Miércoles 10 de septiembre – The Non Believers ​❌​🫵🏻</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 17:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Leiden, Países Bajos 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Una familia perfectamente normal, padre y madre de cinco maravillosos hijos, que viven en el precioso Pittleburg. 
+                    Un pequeño pueblo donde nos conocemos es una expresión muy apropiada. 
+                    En Pittleburg no hay mucho que hacer si le preguntas a alguien de fuera, pero los habitantes dirán que nada más lejos de la realidad.
+                    En el corazón de Pittleburg se encuentra la Iglesia de la Esperanza de Pittleburg, una iglesia católica romana que, según los habitantes, vela por todo el pueblo. 
+                    El cabeza de familia es, por lo tanto, un residente muy valorado como pastor de esta iglesia. 
+                    La familia en sí es una familia a la que todos los residentes admiran, hasta que el domingo pasado hubo confusión cuando 
+                    los hijos del querido pastor no estuvieron presentes en el servicio dominical.
+                    Muchos hablaron de una desgracia, pero no quisieron quemarse las manos con la declaración y, sabiamente, mantuvieron la boca cerrada ante el pastor. 
+                    El pastor mismo no apareció por ningún lado después de su servicio; nadie se atrevió a imaginar lo que sucedería dentro de las paredes de la casa familiar.
+                   </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/LhhTQLq2ib6uNHp78" style="color: inherit; text-decoration: none;"> Flevoweg 13 23218 BZ, Leiden</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Revisar correo.</li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Miércoles 10 de septiembre – Are you Lost? - Equipo 1 ❓​🤦🏻‍♂️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 20:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Leiden, Países Bajos 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>¿Estás perdido? ¡Querido!</li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/LhhTQLq2ib6uNHp78" style="color: inherit; text-decoration: none;"> Flevoweg 13 23218 BZ, Leiden</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Revisar correo.</li>
+                  </ul>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Miércoles 10 de septiembre – Are you Lost? - Equipo 2 ❓​🤦🏻‍♂️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 22:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Leiden, Países Bajos 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>¿Estás perdido? ¡Querido!</li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/LhhTQLq2ib6uNHp78" style="color: inherit; text-decoration: none;"> Flevoweg 13 23218 BZ, Leiden</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Revisar correo.</li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Jueves 11 de septiembre – The Dome 🌀​⏰</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 11:30h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Leiden 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong>​</p>
+                  <ul>
+                    <li>
+                    Para una investigación, tú y tu equipo participan en una docena de pruebas en las Instalaciones de Investigación THE DOME. 
+                    Al mismo tiempo, en tu sala de investigación, el cíborg criminal y potencialmente mortal Héctor se somete a un tratamiento de CMNT (Transmisión Neuromolecular Controlada).
+                    En parte porque los secuaces de Héctor eliminan a Thommas Wigg (jefe de seguridad), Héctor logra hackear el sistema de THE DOME con su computadora interna.
+                    Como resultado, nada puede detener el brote de Héctor. El resultado: una dosis extremadamente alta de ciclato de sodio se escapa al espacio de investigación de LA CÚPULA. 
+                    Tú y tu equipo se intoxicarán con esta sustancia y, a partir de entonces, entrarán en una alucinación donde la línea entre la realidad y la fantasía 
+                    se difumina por completo. A pesar de la ilusión creada por esta alucinación, ¡en realidad nunca saldrán de la sala de investigación de LA CÚPULA!
+                    Tras la huida de Héctor, ¿podrán tú y tu equipo dejar atrás la lógica y dejarse llevar por la alucinación? ¿O quedarán atrapados en la ilusión?
+                    </li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/cXWQinv1FwEznkxy9" style="color: inherit; text-decoration: none;"> Nijverheidsweg 5b 3751 LP Bunschoten Utrecht</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Revisar correo.</li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dia">
+            <h2>📌 Jueves 11 de septiembre – The Alchemist 🧪​⚗️</h2>
+            <article class="juego">
+              <p><strong>Hora:</strong> 16:00h ⏱️​</p></a>
+              <p><strong>Lugar:</strong> Leiden, Países Bajos 📍</p>
+              <p><strong>Precio total:</strong>​</p>
+              <p><strong>Precio por persona:</strong></p>
+              <button onclick="mostrarInfo(this)">Más información</button>
+              <div class="info-extra">
+                <p><strong>📜 Historia 📜</strong></p></a>
+                  <ul>
+                    <li>Nos convocan en un laboratorio para ayudar a un alquimista a completar un ritual.</li>
+                  </ul>
+                <p><strong>🔗 Dirección 🔗</strong></p>
+                  <ul>
+                    <li><a href="https://maps.app.goo.gl/GLUowq6FR3Kf6UGG6" style="color: inherit; text-decoration: none;"> Beurs van Berlage Damrak 247 1012 ZJ Amsterdam The Netherlands</a></li>
+                  </ul>
+                <p><strong>🚨 Información extra 🚨</strong>​</p>
+                  <ul>
+                    <li>Revisar correo.</li>
+                  </ul>
+              </div>
+            </article>
+          </section>  
+      </div> 
+
+
+      <button onclick="mostrarResumen()"><strong>Resumen del día</strong></button>
+      <div id="resumenModal" class="modal">
+        <div class="modal-content">
+          <h2>🔐📌🧬💣</h2>
+          <h2>¡Venga, a tope con el día!</h2>
+          <ul id="listaJuegos"></ul>
+          <p id="mensaje"></p>
+          <button class="close-btn" onclick="cerrarResumen()">Cerrar</button>
+        </div>
+      </div>
+
+      <section class="dia">
+        <h3>🚀 Desplazamietos: ​</h3>
+        <div>  
+          <p><strong>🚝 Barcelona ➜ Madrid 🚝</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 27 de Agosto.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 6:35h de la mañana.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/AetoMkQhMazQEzvp9" style="color: inherit; text-decoration: none;"> Estació de Sants.</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+            </ul>
+        </div>
+        <div>  
+          <p><strong>🚝 Madrid ➜ Vigo 🚝</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 27 de Agosto.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 11:17h de la mañana.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/otsWCgmowX1EZJnc7" style="color: inherit; text-decoration: none;"> Madrid - Chamartín.</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+            </ul>
+        </div>
+        <div>  
+          <p><strong>🚌​ Vigo ➜ Porto 🚌​</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 27 de Agosto.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 17:30h de la tarde.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/Mq1tYSXz2eEtsYnd7" style="color: inherit; text-decoration: none;"> Vigo Urzaiz Estación de Autobuses.</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+            </ul>
+        </div>
+        <div>  
+          <p><strong>🚌​ Porto ➜ Lisboa 🚌​</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 28 de Agosto.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 6:15 de la mañana.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/r2V2P5hzGYs2ih4L7" style="color: inherit; text-decoration: none;"> Oporto (TIC - Campanhã).</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+            </ul>
+        </div>
+        <div>  
+          <p><strong>🚌​ Lisboa ➜ Porto 🚌​</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 28 de Agosto.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 17:00h de la tarde.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/9DUt9TdMwcFda6kRA" style="color: inherit; text-decoration: none;"> Lisboa (Oriente).</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+            </ul>
+        </div>
+        <div>  
+          <p><strong>🚌​ Porto ➜ Vigo 🚌​</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 31 de Agosto.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 16:40h de la tarde.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/r2V2P5hzGYs2ih4L7" style="color: inherit; text-decoration: none;"> Oporto (TIC - Campanhã).</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+            </ul>
+        </div>
+        <div>  
+          <p><strong>🚝 Vigo ➜ Santiago 🚝</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 1 de Septiembre.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 14:30h de la tarde.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/Mq1tYSXz2eEtsYnd7" style="color: inherit; text-decoration: none;"> Vigo Urzaiz.</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+            </ul>
+        </div>
+        <div>  
+          <p><strong>🚝 Santiago ➜ Madrid 🚝</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 2 de Septiembre.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 10:49h de la tarde.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/jyNwBMikjvcZTTYe9" style="color: inherit; text-decoration: none;"> Santiago de Compostela - Daniel Castelao.</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+            </ul>
+        </div>
+        <div>  
+          <p><strong>🚝 Madrid ➜ Barcelona 🚝</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 2 de Septiembre.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 16:37h de la tarde.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/YjUFCiUsLyAsn1NQ9" style="color: inherit; text-decoration: none;"> Madrid Puerta de Atocha.</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+            </ul>
+        </div>
+        <div>  
+          <p><strong>🚌​ Barcelona ➜ Toulouse 🚌​</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 3 de Septiembre.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 6:40h de la mañana.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/j439Ex1CrxtGtHHW7" style="color: inherit; text-decoration: none;"> Estació del Nord.</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+            </ul>
+        </div>
+        <div>  
+          <p><strong>🚝 Toulouse ➜ Paris 🚝</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 3 de Septiembre.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 14:17h de la tarde.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/ZcxJvLZUKABVMzEu9" style="color: inherit; text-decoration: none;"> Toulouse Matabiau.</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+              <li><strong>🚨 Información extra ⮕</strong> 4 días antes del viaje, SNFC envía el billete.</li>
+            </ul>
+        </div>
+        <div>  
+          <p><strong>🚝 Paris ➜ Bruselas 🚝</strong></p></a>
+            <ul>
+              <li><strong>​📅 ¿Cuándo? ⮕</strong> 6 de Septiembre.</li>
+              <li><strong>⌛ ¿A qué hora? ⮕</strong> 22:00h de la noche.</li>
+              <li><strong>​🏫​ Estación de salida ⮕</strong><a href="https://maps.app.goo.gl/3cHF1rJg6A6sszCY8" style="color: inherit; text-decoration: none;"> París Gare du Nord.</a></li>
+              <li><strong>🎟️​ Billetes disponibles en el correo electrónico.</strong></li>
+              <li><strong>🚨 Información extra ⮕</strong> Billetes comprados por Marc, AKA Joe, nuestro cervecero favorito.</li>
+            </ul>
+        </div>
+      </section>
+        
+      
+
+  <script>
+
+      const juegosPorFecha = {
+        "2025-08-27": [
+        { hora: "06:35", nombre: "Viaje a Madrid Puerta de Atocha." },
+        { hora: "11:17", nombre: "Viaje a Vigo Urzaiz." },
+        { hora: "17:30", nombre: "Viaje a Oporto Campanha." }
+      ],
+      "2025-08-28": [
+        { hora: "06:15", nombre: "Viaje a Lisboa Oriente" },
+        { hora: "11:00", nombre: "Dream" },
+        { hora: "12:15", nombre: "Haunted Dinner" },
+        { hora: "17:00", nombre: "Viaje a Porto Campanha" },
+        { hora: "22:00", nombre: "Cyber Cube" },
+      ],
+      "2025-08-29": [
+        { hora: "10:00", nombre: "Alice" },
+        { hora: "11:00", nombre: "Guilty" },
+        { hora: "13:30", nombre: "Stranger Room" },
+        { hora: "15:15", nombre: "Cativeiro" },
+        { hora: "17:00", nombre: "Gotham" },
+        { hora: "19:00", nombre: "Invictus" },
+        { hora: "20:30", nombre: "Apocalypse" },
+        { hora: "22:00", nombre: "Dark Cube" }
+      ],
+      "2025-08-30": [
+        { hora: "10:30", nombre: "Port Wine Sabotage" },
+        { hora: "12:00", nombre: "Porto Lost Memories" },
+        { hora: "14:30", nombre: "The Sacrifice" },
+        { hora: "18:00", nombre: "Prisao da PIDE" },
+        { hora: "19:00", nombre: "Terras de Vera Cruz" },
+        { hora: "20:30", nombre: "Ressaca" },
+        { hora: "22:00", nombre: "The Last Game Porto" },
+      ],
+      "2025-08-31": [
+        { hora: "10:30", nombre: "Casa da Moeda" },
+        { hora: "11:30", nombre: "Professor: Assalto Final" },
+        { hora: "13:30", nombre: "The Game" },
+        { hora: "14:30", nombre: "Dead City" },
+        { hora: "21:10", nombre: "La Cabaña de la Bruja" },
+      ],
+      "2025-09-01": [
+        { hora: "10:00", nombre: "Ladrones del Grimorio" },
+        { hora: "11:45", nombre: "Cueva del conocimiento" },
+        { hora: "16:00", nombre: "Tras el Último Dragón" },
+        { hora: "19:30", nombre: "Corporación Pineapple" },
+      ],
+      "2025-09-03": [
+        { hora: "06:40", nombre: "Viaje a Toulouse." },
+        { hora: "14:17", nombre: "Viaje a Paris Montparnase." },
+      ],
+      "2025-09-04": [
+        { hora: "11:45", nombre: "Le Grand Hotel de Paris" },
+        { hora: "14:00", nombre: "Nautilus" },
+        { hora: "16:30", nombre: "Secret Mission" },
+        { hora: "20:00", nombre: "Galactic Mission" },
+      ],
+      "2025-09-05": [
+        { hora: "10:00", nombre: "Doomed Expedition" },
+        { hora: "12:30", nombre: "The Crypt" },
+        { hora: "16:00", nombre: "Full Experience" },
+        { hora: "19:45", nombre: "Taxidermist" },
+      ],
+      "2025-09-06": [
+        { hora: "10:00", nombre: "Fairy Tale Regulations" },
+        { hora: "12:00", nombre: "Fantastic Warehouse" },
+        { hora: "16:00", nombre: "Le Manoir Deveaux" },
+        { hora: "18:00", nombre: "Druid's Bane" },
+        { hora: "22:00", nombre: "Viaje a Bélgica." },
+      ],
+      "2025-09-07": [
+        { hora: "11:30", nombre: "Le Prince" },
+        { hora: "17:30", nombre: "Demise of the Gricers" }
+      ],
+      "2025-09-08": [
+        { hora: "11:45", nombre: "Saint Romualdus" },
+        { hora: "13:45", nombre: "Hans Revenge" },
+        { hora: "18:45", nombre: "Toy Factory" },
+        { hora: "21:00", nombre: "Monsters Mushers" },
+      ],
+      "2025-09-09": [
+        { hora: "10:30", nombre: "Lost & Found" },
+        { hora: "14:30", nombre: "Jason's Legacy" },
+        { hora: "17:45", nombre: "Into the Darkverse" },
+        { hora: "20:10", nombre: "Midnite" }
+      ],
+      "2025-09-10": [
+        { hora: "10:00", nombre: "Molly's Game" },
+        { hora: "14:00", nombre: "Pray" },
+        { hora: "17:30", nombre: "The Non Believers" },
+        { hora: "20:00", nombre: "Are You Lost? - Equipo de princesas 1" },
+        { hora: "22:00", nombre: "Are You Lost? - Equipo de princesas 2" }
+      ],
+      "2025-09-11": [
+        { hora: "11:30", nombre: "The Dome" },
+        { hora: "16:00", nombre: "The Alchemist" },
+        { hora: "22:00", nombre: "Botanist Manor" },
+      ]
+    };
+
+    function mostrarResumen() {
+      const hoy = new Date();
+      const fechaActual = hoy.toISOString().split("T")[0];
+      const juegosHoy = juegosPorFecha[fechaActual] || [];
+
+      const lista = document.getElementById("listaJuegos");
+      const mensaje = document.getElementById("mensaje");
+      lista.innerHTML = "";
+      mensaje.textContent = "";
+
+      if (juegosHoy.length > 0) {
+        juegosHoy.forEach(juego => {
+          const li = document.createElement("li");
+          mensaje.textContent = "Recordad descansar bien, comer bien y manteros bien hidratados :D, firmado: Stitch."
+          li.textContent = `${juego.hora} ⮕ ${juego.nombre}`;
+          lista.appendChild(li);
+        });
+      } else {
+        mensaje.textContent = "Hoy puedes descansar, pero no te duermas, que pronto tienes más juegos por delante, ¡coge fuerzas!";
+      }
+
+
+      document.getElementById("resumenModal").style.display = "flex";
+    }
+
+
+    function cerrarResumen() {
+      document.getElementById("resumenModal").style.display = "none";
+    }
+
+    // Cierre al hacer clic fuera del modal
+    window.onclick = function(event) {
+      const modal = document.getElementById("resumenModal");
+      if (event.target === modal) {
+        cerrarResumen();
+      }
+    }
+
+
+    document.getElementById('btnNotificaciones').addEventListener('click', () => {
+    solicitarPermiso(); // tu función que pide permiso y programa notificaciones locales
+    pedirPermisoFirebase(); // y también pide token para push Firebase
+    });
+
+    function mostrarInfo(boton) {
+      const info = boton.nextElementSibling;
+      info.style.display = (info.style.display === "block") ? "none" : "block";
+    }
+    function mostrarInfo2(boton) {
+      const info = boton.nextElementSibling;
+      info.style.display = (info.style.display === "block") ? "none" : "block";
+    }
+  // Registrar el Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('firebase-service-worker.js')
+      .then(() => console.log('✅ Service Worker registrado'))
+      .catch(err => console.error('❌ Error al registrar el SW:', err));
+  }
+
+  // Pedir permiso y programar notificaciones
+  function solicitarPermiso() {
+  // Primero pides permiso y programa tus notificaciones locales
+  Notification.requestPermission().then(permiso => {
+    if (permiso === 'granted') {
+      localStorage.setItem('notificaciones_activadas', 'true');
+      programarNotificaciones();
+
+      // Ahora pides permiso y token para Firebase Messaging
+      pedirPermisoFirebase();
+    }
+  });
+}
+
+  function programarNotificaciones() {
+    const juegos = [
+      { titulo: "Escape del Faro", fecha: "2025-07-05", hora: "16:00" },
+      { titulo: "Misterio Gótico", fecha: "2025-07-06", hora: "18:30" },
+      { titulo: "Laboratorio Mutante", fecha: "2025-07-07", hora: "12:00" }
+      // añade los tuyos aquí...
+    ];
+
+    const ahora = new Date();
+
+    juegos.forEach(juego => {
+      if (!juego.fecha || !juego.hora) return;
+
+      const juegoHora = new Date(`${juego.fecha}T${juego.hora}:00`);
+      const notiHora = new Date(juegoHora.getTime() - 60 * 60 * 1000);
+      const tiempoRestante = notiHora.getTime() - ahora.getTime();
+
+      if (tiempoRestante > 0 && tiempoRestante < 10 * 24 * 60 * 60 * 1000) {
+        if (navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage({
+            titulo: juego.titulo,
+            fecha: juego.fecha,
+            hora: juego.hora
+          });
+        }
+      }
+    });
+  }
+
+  // Ejecutar automáticamente si el usuario ya había dado permiso
+  if (Notification.permission === 'granted' &&
+      localStorage.getItem('notificaciones_activadas') === 'true') {
+    programarNotificaciones();
+  }
+</script>
+</body>
+</html>
